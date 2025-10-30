@@ -1,0 +1,19 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: 5
+  username: postgres
+  host: 127.0.0.1
+  port: 5432
+
+development:
+  # Build a full URL so nothing can override the password.
+  url: <%= %Q{postgres://postgres:#{ERB::Util.url_encode(ENV['WATCHONIX_SITE_DATABASE_PASSWORD'])}@127.0.0.1:5432/watchonix_site_development} %>
+
+test:
+  url: <%= %Q{postgres://postgres:#{ERB::Util.url_encode(ENV['WATCHONIX_SITE_DATABASE_PASSWORD'])}@127.0.0.1:5432/watchonix_site_test} %>
+
+production:
+  <<: *default
+  # Heroku will supply DATABASE_URL; keep this so Rails respects it.
+  url: <%= ENV['DATABASE_URL'] %>
