@@ -1,0 +1,14 @@
+{
+  "name": "watchonix-site-root",
+  "description": "Heroku build scripts for Rails+Vite",
+  "private": true,
+  "engines": {
+    "node": "18.x"
+  },
+  "scripts": {
+    "clean": "bash -lc \"rm -rf public/*\"",
+    "build": "npm ci --prefix client && npm run build --prefix client",
+    "deploy": "bash -lc \"rm -rf public/* && cp -a client/dist/. public/\"",
+    "heroku-postbuild": "npm run clean && npm run build && npm run deploy"
+  }
+}
